@@ -34,5 +34,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|robots\\.txt|sitemap\\.xml|favicon.ico|icon.svg|apple-icon.png|og|images|fonts|hero.jpg).*)'],
+  // 코드로 만든 아이콘(/icon)은 언어 경로로 보내지 않는다.
+  matcher: ['/((?!_next/static|_next/image|robots\\.txt|sitemap\\.xml|favicon.ico|icon|apple-icon.png|og|images|fonts|hero.jpg).*)'],
 }

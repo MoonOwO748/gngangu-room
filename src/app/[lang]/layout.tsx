@@ -12,9 +12,11 @@ import { Footer } from '@/components/layout/Footer'
 import { FloatingCta } from '@/components/layout/FloatingCta'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
 
-const notoKR = Noto_Sans_KR({ subsets: ['latin'], weight: ['300','400','500','600','700'], variable: '--font-noto-kr', display: 'swap' })
-const notoSC = Noto_Sans_SC({ subsets: ['latin'], weight: ['300','400','500','600','700'], variable: '--font-noto-sc', display: 'swap' })
-const notoJP = Noto_Sans_JP({ subsets: ['latin'], weight: ['300','400','500','600','700'], variable: '--font-noto-jp', display: 'swap' })
+// 굵기별 정적 폰트 5종 대신 가변 폰트 하나를 써서 @font-face 규칙 수와 CSS 크기를 줄인다.
+// 중국어·일본어 폰트는 한글 페이지에서 쓰이지 않으므로 미리 불러오지 않는다.
+const notoKR = Noto_Sans_KR({ subsets: ['latin'], variable: '--font-noto-kr', display: 'swap' })
+const notoSC = Noto_Sans_SC({ subsets: ['latin'], variable: '--font-noto-sc', display: 'swap', preload: false })
+const notoJP = Noto_Sans_JP({ subsets: ['latin'], variable: '--font-noto-jp', display: 'swap', preload: false })
 
 
 import { siteConfig } from '@/config/site'
@@ -42,33 +44,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         alternateName: siteConfig.altName,
         inLanguage: ['ko', 'en', 'zh-CN', 'ja'],
       },
-      {
-        '@type': 'NightClub',
-        '@id': `${BASE_URL}/#business`,
-        name: siteConfig.name,
-        alternateName: [siteConfig.altName, siteConfig.name, 'Gangnam Karaoke', '江南KTV', '江南カラオケ'],
-        url: BASE_URL,
-        telephone: siteConfig.phoneTel,
-        image: `${BASE_URL}/hero.jpg`,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: '역삼동 604-11',
-          addressLocality: '강남구',
-          addressRegion: '서울',
-          postalCode: '06234',
-          addressCountry: 'KR',
-        },
-        geo: { '@type': 'GeoCoordinates', latitude: 37.4979, longitude: 127.0276 },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
-            opens: '18:00', closes: '15:00',
-          },
-        ],
-        priceRange: '₩100,000~',
-        inLanguage: ['ko', 'en', 'zh-CN', 'ja'],
-      },
+      // 매장 업체 정보(NightClub)는 공식 사이트(ak-dalto.com)에서만 선언한다.
+      // 같은 주소에 다른 이름·전화번호로 업체를 하나 더 선언하면 Google이 같은 업체의 정보가 엇갈린다고 판단한다.
     ],
   }
 

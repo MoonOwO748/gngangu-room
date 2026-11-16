@@ -1,7 +1,8 @@
 import { getCustomerReviews } from '@/lib/wordpress'
 export async function ReviewsSection() {
   const reviews = await getCustomerReviews()
-  const isDemo = reviews.every((review) => review.isDemo)
+  // 실제 후기가 없으면 섹션 자체를 표시하지 않는다.
+  if (reviews.length === 0) return null
 
   return (
     <section className="scroll-reveal px-4 pt-16 sm:px-8 md:px-12 lg:px-16 md:pt-28 lg:pt-32">
@@ -13,10 +14,10 @@ export async function ReviewsSection() {
           </p>
         </div>
         <h2 className="mt-4 text-[2.25rem] font-bold leading-[1.05] tracking-tight md:text-5xl" style={{ color: 'var(--bone)' }}>
-          {isDemo ? '이용 후기 예시' : '달토를 다녀가신 고객님들의 후기'}
+          고객님들의 이용 후기
         </h2>
         <p className="mt-4 max-w-[33em] text-sm leading-relaxed md:text-base" style={{ color: 'var(--bone-dim)' }}>
-          {isDemo ? '아래 내용은 화면 구성을 위한 예시이며 실제 고객 후기가 아닙니다.' : '고객님들이 남겨 주신 이용 후기를 확인하세요.'}
+          고객님들이 남겨 주신 이용 후기를 확인하세요.
         </p>
       </header>
 

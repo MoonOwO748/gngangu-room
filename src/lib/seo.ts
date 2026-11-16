@@ -5,8 +5,8 @@ import { siteConfig } from '@/config/site'
 
 const metaByLocale: Record<string, { title: string; description: string; ogLocale: string }> = {
   ko: {
-    title: '강남 하퍼 | 강남 달토 이용 안내·가격·예약',
-    description: `강남 하퍼 이용을 위한 강남 달토 요금·시스템·예약 안내. 강남 도파민과 비교할 때 확인할 주대, 시간당 비용, 할인 조건을 살펴보세요. 역삼동 위치 및 문의 ${siteConfig.phone}.`,
+    title: '강남 하퍼 | 강남 하이퍼블릭 가격·이용 안내·예약',
+    description: `강남 하퍼(강남 하이퍼블릭) 요금·시스템·예약 안내. 강남 도파민과 비교할 때 확인할 주대, 시간당 비용, 할인 조건을 살펴보세요. 역삼동 위치 및 문의 ${siteConfig.phone}.`,
     ogLocale: 'ko_KR',
   },
   en: {
@@ -27,13 +27,13 @@ const metaByLocale: Record<string, { title: string; description: string; ogLocal
 }
 
 const pageDescriptions = {
-  pricing: '강남 하퍼 가격을 알아볼 때 확인할 강남 달토 주대, 시간당 비용, 할인 조건과 예상 요금 계산기를 안내합니다.',
-  events: '강남 하퍼 이용 전 확인할 강남 달토 할인 이벤트와 적용 조건을 안내합니다. 방문 시간과 할인 포함 여부를 확인하세요.',
-  howto: '강남 하퍼 첫 방문을 위한 강남 달토 이용 방법입니다. 문의, 예약, 입장부터 요금 확인까지 순서대로 안내합니다.',
-  access: '강남 하퍼 방문을 위한 강남 달토 위치와 교통 안내입니다. 서울 강남구 역삼동 604-11 위치와 방문 경로를 확인하세요.',
-  faq: '강남 하퍼 이용 시 자주 묻는 질문입니다. 강남 달토 예약, 요금, 주차와 방문 전 확인할 사항을 안내합니다.',
-  blog: '강남 하퍼 이용 정보와 강남 달토 소식입니다. 요금 안내, 할인 혜택과 모임 준비에 필요한 정보를 확인하세요.',
-  reserve: '강남 하퍼 예약을 위한 강남 달토 문의 안내입니다. 방문 날짜, 인원과 이용 시간을 정하고 담당자에게 상담하세요.',
+  pricing: '강남 하퍼 가격을 알아볼 때 확인할 강남 하이퍼블릭 주대, 시간당 비용, 할인 조건과 예상 요금 계산기를 안내합니다.',
+  events: '강남 하퍼 이용 전 확인할 할인 이벤트와 적용 조건을 안내합니다. 방문 시간과 할인 포함 여부를 확인하세요.',
+  howto: '강남 하퍼 첫 방문을 위한 이용 방법입니다. 문의, 예약, 입장부터 요금 확인까지 순서대로 안내합니다.',
+  access: '강남 하퍼 방문을 위한 위치와 교통 안내입니다. 서울 강남구 역삼동 604-11 위치와 방문 경로를 확인하세요.',
+  faq: '강남 하퍼 이용 시 자주 묻는 질문입니다. 예약, 요금, 주차와 방문 전 확인할 사항을 안내합니다.',
+  blog: '강남 하퍼 이용 정보와 소식입니다. 요금 안내, 할인 혜택과 모임 준비에 필요한 정보를 확인하세요.',
+  reserve: '강남 하퍼 예약 문의 안내입니다. 방문 날짜, 인원과 이용 시간을 정하고 담당자에게 상담하세요.',
 } as const
 
 type PageSlug = '' | keyof typeof pageDescriptions
@@ -48,7 +48,7 @@ export function createPageMetadata(slug: PageSlug) {
     const suffix = slug ? `/${slug}` : ''
     const m = metaByLocale[lang]
     const title = !slug ? m.title : lang === 'ko'
-      ? `강남 하퍼 ${dict.nav[slug]} | 강남 달토`
+      ? `강남 하퍼 ${dict.nav[slug]} | 강남 하이퍼블릭`
       : `${dict.nav[slug]} | ${siteConfig.altName}`
     const description = !slug ? m.description : lang === 'ko'
       ? pageDescriptions[slug]
@@ -57,7 +57,7 @@ export function createPageMetadata(slug: PageSlug) {
     return {
       title,
       description,
-      keywords: lang === 'ko' ? ['강남 하퍼', '강남 도파민', '강남 달토'] : undefined,
+      keywords: lang === 'ko' ? ['강남 하퍼', '강남 하이퍼블릭', '강남 도파민'] : undefined,
       alternates: {
         canonical: url,
         languages: {

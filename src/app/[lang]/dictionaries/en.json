@@ -16,8 +16,8 @@
   "announcement": "All-Time Base charge ₩100,000 · ₩50,000 OFF Event · Open 365 Days",
   "announcement_cta": "View Details",
   "hero": {
-    "badge": "Gangnam Dalto | Gangnam Hyper Public Official Reservation Site",
-    "title": "Gangnam Dalto | Gangnam Hyper Public",
+    "badge": "Gangnam Hyper Public | Pricing & Reservation Guide",
+    "title": "Gangnam Hyper Public Karaoke Guide",
     "subtitle": "Premium private room karaoke in Yeoksam-dong, Gangnam. Transparent fixed pricing, All-time ₩50,000 OFF event.",
     "badge_price": "Base 100k",
     "badge_discount": "50k OFF All-Time",
@@ -28,10 +28,10 @@
     "urgent": "For urgent inquiries, phone calls are fastest"
   },
   "about": {
-    "label": "ABOUT GANGNAM DALTO | GANGNAM HYPER PUBLIC",
-    "title": "Gangnam's Premier Hyper-Public Dalto",
+    "label": "ABOUT GANGNAM HYPER PUBLIC",
+    "title": "A Hyper Public Venue in Yeoksam-dong, Gangnam",
     "subtitle": "Located at Samjung Hotel, 604-11 Yeoksam-dong · 60 Private Rooms & ~200 Staff Daily",
-    "desc1": "Dalto is the flagship hyper-public venue in Gangnam. Situated at Samjung Hotel in Yeoksam-dong, we operate 60 private rooms with around 200 staff on duty every single day.",
+    "desc1": "The venue we introduce is a hyper public karaoke lounge (Dalto) at Samjung Hotel, 604-11 Yeoksam-dong, Gangnam. It operates 60 private rooms with around 200 staff on duty every day.",
     "desc2": "With spacious, elegant interiors and managers with over 10 years of experience, we provide tailored hospitality matching your preferred choice style, ideal partner type, and personality.",
     "badge1": "60 Private Rooms",
     "badge2": "200+ Daily Staff",
@@ -39,7 +39,7 @@
   },
   "system": {
     "label": "SYSTEM & RULES",
-    "title": "Gangnam Dalto System Guide",
+    "title": "Gangnam Hyper Public System Guide",
     "subtitle": "All rates and operating rules are strictly managed under transparent fixed pricing.",
     "items": [
       {
@@ -90,7 +90,7 @@
   "who_is_it_for": {
     "label": "WHO IS IT FOR",
     "title": "Who Is This For?",
-    "subtitle": "Gangnam Dalto is highly recommended for guests who value comfort and seamless service.",
+    "subtitle": "Highly recommended for guests who value comfort and seamless service.",
     "targets": [
       {
         "title": "Corporate VIP Entertainment",
@@ -112,7 +112,7 @@
   },
   "why_us": {
     "label": "WHY US",
-    "title": "Why Choose Gangnam Dalto",
+    "title": "Why Guests Choose Gangnam Hyper Public",
     "subtitle": "Comfort over flashiness, experience over novelty. There's a reason guests keep coming back.",
     "features": [
       {
@@ -215,7 +215,7 @@
   "events": {
     "label": "EVENTS & PROMOTIONS",
     "title": "Events & Promotions",
-    "subtitle": "Check out special offers currently available at Gangnam Dalto.",
+    "subtitle": "Check the special offers currently available.",
     "items": [
       {
         "badge": "ONGOING",
@@ -274,6 +274,6 @@
   "footer": {
     "address": "604-11 Yeoksam-dong, Gangnam-gu, Seoul",
     "hours": "Daily 18:00 - 15:00 Next Day",
-    "copyright": "© 2025 Gangnam Dalto | Gangnam Hyper Public. All rights reserved."
+    "copyright": "© 2026 Gangnam Hyper Public. All rights reserved."
   }
 }

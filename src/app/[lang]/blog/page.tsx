@@ -5,7 +5,37 @@ import { hasLocale, getDictionary } from '../dictionaries'
 import { getBlogPosts } from '@/lib/wordpress'
 import { siteConfig } from '@/config/site'
 
-export const generateMetadata = createPageMetadata('blog')
+const baseMetadata = createPageMetadata('blog')
+
+// 발행된 글이 없으면 빈 목록 페이지가 색인되지 않도록 noindex로 둔다.
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }) {
+  const metadata = await baseMetadata(props)
+  const posts = await getBlogPosts()
+  return posts.length > 0 ? metadata : { ...metadata, robots: { index: false, follow: true } }
+}
+
+const blogCopy: Record<string, { h1: string; intro: string; empty: string }> = {
+  ko: {
+    h1: '강남 하퍼 소식 & 블로그',
+    intro: '강남 하이퍼블릭 이용 정보부터 주대 할인 혜택, 비즈니스 접대 노하우까지 강남 하퍼의 소식을 확인해 보세요.',
+    empty: '새 글을 준비하고 있습니다. 요금과 예약은 전화나 카카오톡으로 바로 문의해 주세요.',
+  },
+  en: {
+    h1: 'Gangnam Hyper Public Blog & News',
+    intro: 'Guides to Gangnam hyper public karaoke, table charge discounts and business hosting tips.',
+    empty: 'New articles are on the way. For prices and reservations, please call or message us.',
+  },
+  zh: {
+    h1: '江南高级KTV 博客与资讯',
+    intro: '江南高级KTV消费攻略、酒水费优惠和商务接待技巧。',
+    empty: '新文章正在准备中。价格与预约请直接致电或发送消息咨询。',
+  },
+  ja: {
+    h1: '江南ハイパーパブリック ブログ・お知らせ',
+    intro: '江南ハイパーパブリックの利用ガイド、飲み代割引、接待のコツをお届けします。',
+    empty: '新しい記事を準備中です。料金・ご予約はお電話またはメッセージでお問い合わせください。',
+  },
+}
 
 interface Props {
   params: Promise<{ lang: string }>
@@ -17,6 +47,7 @@ export default async function BlogPage({ params }: Props) {
 
   const dict = await getDictionary(lang)
   const posts = await getBlogPosts()
+  const c = blogCopy[lang] ?? blogCopy.ko
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 md:px-12 lg:px-16 md:py-16">
@@ -37,17 +68,17 @@ export default async function BlogPage({ params }: Props) {
           </div>
 
           <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl lg:text-6xl" style={{ color: 'var(--bone)' }}>
-            강남 달토 소식 & 블로그
+            {c.h1}
           </h1>
 
           <p className="mt-4 text-sm leading-relaxed md:text-base" style={{ color: 'var(--bone-dim)' }}>
-            강남 가라오케 이용 정보부터 주대 할인 혜택, 비즈니스 접대 노하우까지 달토의 공식 소식을 확인해 보세요.
+            {c.intro}
           </p>
         </div>
       </section>
 
-      {posts.every((post) => post.isDemo) && (
-        <p className="mt-6 text-sm text-bone-dim">아래 글은 예시 자료입니다. 실제 발행 글과 상세 내용은 준비 중입니다.</p>
+      {posts.length === 0 && (
+        <p className="mt-6 text-sm text-bone-dim">{c.empty}</p>
       )}
 
       {/* Blog Cards Grid */}

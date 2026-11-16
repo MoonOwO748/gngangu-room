@@ -7,6 +7,30 @@ import { siteConfig } from '@/config/site'
 
 export const generateMetadata = createPageMetadata('pricing')
 
+// 상단 제목과 소개문은 언어별로 둔다. 외국어 페이지에 한국어 H1이 나오면 해당 언어 페이지로 인식되지 않는다.
+const pricingCopy: Record<string, { h1: string; intro: string; promiseTitle: string }> = {
+  ko: {
+    h1: '강남 하퍼 요금 안내',
+    intro: '강남 하퍼가 안내하는 역삼동 하이퍼블릭은 바가지 요금 없는 투명 정찰제로 운영됩니다. 기본 주대부터 타임비(TC)와 룸비(RT)까지 공개하며, 올타임 주대 5만원 할인 이벤트로 상시 10만원에 이용할 수 있습니다.',
+    promiseTitle: '강남 하퍼의 4대 안심 정찰제 약속',
+  },
+  en: {
+    h1: 'Gangnam Hyper Public Pricing',
+    intro: 'This hyper public karaoke in Yeoksam-dong runs on a transparent fixed-price system with no hidden charges. The base table charge, time charges (TC) and room fees (RT) are all published, and an all-time ₩50,000 discount keeps the base charge at ₩100,000.',
+    promiseTitle: 'Our 4 Transparent Pricing Promises',
+  },
+  zh: {
+    h1: '江南高级KTV 价格指南',
+    intro: '驿三洞高级KTV实行透明定价，绝无隐形消费。基本酒水费、时间费（TC）和包厢费（RT）全部公开，全时段立减5万韩元，基本酒水费仅需10万韩元。',
+    promiseTitle: '四项安心定价承诺',
+  },
+  ja: {
+    h1: '江南ハイパーパブリック 料金案内',
+    intro: '駅三洞のハイパーパブリックは、ぼったくりのない明朗会計の定額制です。基本飲み代、タイムチャージ（TC）、ルーム料（RT）をすべて公開しており、オールタイム5万ウォン割引で基本飲み代は常時10万ウォンです。',
+    promiseTitle: '4つの安心料金のお約束',
+  },
+}
+
 interface Props {
   params: Promise<{ lang: string }>
 }
@@ -16,6 +40,7 @@ export default async function PricingPage({ params }: Props) {
   if (!hasLocale(lang)) notFound()
 
   const dict = await getDictionary(lang)
+  const c = pricingCopy[lang] ?? pricingCopy.ko
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 md:px-12 lg:px-16 md:py-16">
@@ -37,15 +62,13 @@ export default async function PricingPage({ params }: Props) {
           </div>
 
           <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl lg:text-6xl" style={{ color: 'var(--bone)' }}>
-            강남 달토 요금 안내
+            {c.h1}
           </h1>
 
           <p className="mt-4 text-sm leading-relaxed md:text-base" style={{ color: 'var(--bone-dim)' }}>
-            강남 달토는 바가지 요금 없는 100% 투명 정찰제로 운영됩니다. 
-            기본 주대부터 타임비(TC)와 룸비(RT)까지 명확히 공개하며, 올타임 주대 5만원 할인 이벤트를 통해 상시 10만원에 이용 가능합니다.
+            {c.intro}
           </p>
 
-          {/* Key perks pill list */}
           {/* Key perks pill list */}
           <div className="mt-6 flex flex-wrap gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold" style={{ borderColor: 'rgba(212,149,106,0.3)', background: 'rgba(212,149,106,0.1)', color: 'var(--accent-bright)' }}>
@@ -83,7 +106,7 @@ export default async function PricingPage({ params }: Props) {
             </p>
           </div>
           <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-4xl" style={{ color: 'var(--bone)' }}>
-            달토의 4대 안심 정찰제 약속
+            {c.promiseTitle}
           </h2>
           <p className="mt-2 text-sm" style={{ color: 'var(--bone-dim)' }}>
             처음 오시는 분도 바가지 걱정 없이 편안하게 이용하실 수 있도록 약속드립니다.

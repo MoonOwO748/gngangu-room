@@ -3,8 +3,8 @@ const canonicalUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gngang
 if (canonicalUrl.hostname === 'www.gngangu-room.com') canonicalUrl.hostname = 'gngangu-room.com'
 
 export const siteConfig = {
-  name: process.env.NEXT_PUBLIC_SITE_NAME || '강남 달토 | 강남 하이퍼블릭',
-  altName: process.env.NEXT_PUBLIC_SITE_ALT_NAME || 'Gangnam Dalto Hyper Public',
+  name: process.env.NEXT_PUBLIC_SITE_NAME || '강남 하퍼 | 강남 하이퍼블릭',
+  altName: process.env.NEXT_PUBLIC_SITE_ALT_NAME || 'Gangnam Hyper Public',
   url: canonicalUrl.origin,
   phone: process.env.NEXT_PUBLIC_SITE_PHONE || '010-4684-5830',
   phoneRaw: (process.env.NEXT_PUBLIC_SITE_PHONE || '010-4684-5830').replace(/[^0-9+]/g, ''),
