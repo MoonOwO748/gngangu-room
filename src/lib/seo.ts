@@ -5,8 +5,9 @@ import { siteConfig } from '@/config/site'
 
 const metaByLocale: Record<string, { title: string; description: string; ogLocale: string }> = {
   ko: {
-    title: '강남 하퍼 | 강남 하이퍼블릭 가격·이용 안내·예약',
-    description: `강남 하퍼(강남 하이퍼블릭) 요금·시스템·예약 안내. 강남 도파민과 비교할 때 확인할 주대, 시간당 비용, 할인 조건을 살펴보세요. 역삼동 위치 및 문의 ${siteConfig.phone}.`,
+    // 검색 결과 클릭률을 높이려고 제목·설명 앞쪽에 가격과 위치를 둔다
+    title: '강남 하퍼 · 강남 하이퍼블릭 | 올타임 주대 10만 원 정찰제·예약',
+    description: `강남 하퍼(강남 하이퍼블릭) 역삼동 삼정호텔 매장 안내. 올타임 주대 10만 원·5만 원 할인 이벤트, 정찰제, 365일 영업. 시간당 비용과 시스템, 예약 방법을 확인하고 바로 문의하세요. ${siteConfig.phone}`,
     ogLocale: 'ko_KR',
   },
   en: {
